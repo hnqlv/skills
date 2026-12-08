@@ -1,6 +1,6 @@
 # Henrique's Agent Skills
 
-Opinionated engineering and productivity skills for Claude Code.
+Opinionated engineering and productivity skills for Antigravity CLI and Claude Code.
 
 The approach: define the contract in a spec, plan multi-slice work, prove behaviour with tests, and finish with `simplicity`, `preflight-review`, and a short factual summary.
 
@@ -20,9 +20,33 @@ The approach: define the contract in a spec, plan multi-slice work, prove behavi
 | `writing` | Write simple, short, specific prose, with ASD-STE100 for technical English. | — |
 | `draw` | Show a Mermaid diagram or a row drawing in a Rex pane. | — |
 
-A skill's effort lasts for the rest of the turn, and — means the session level. `build-from-spec` builds at medium, then `simplicity` and `preflight-review` raise the effort when it invokes them. `writing` and `repo-work` set no effort because they load inside other skills. `CLAUDE_CODE_EFFORT_LEVEL` overrides all of these.
+In Claude Code, a skill's effort lasts for the rest of the turn, and — means the session level. `build-from-spec` builds at medium, then `simplicity` and `preflight-review` raise the effort when it invokes them. `writing` and `repo-work` set no effort because they load inside other skills. `CLAUDE_CODE_EFFORT_LEVEL` overrides all of these. Antigravity CLI ignores `effort`, `argument-hint`, and `allowed-tools` frontmatter and uses the session's selected thinking level and permissions.
 
 ## Install
+
+### Antigravity CLI
+
+Antigravity scans skill directories one level deep, so register both category folders in `~/.gemini/config/skills.json` (replace `/path/to/skills` with this checkout):
+
+```json
+{
+  "entries": [
+    { "path": "/path/to/skills/skills/engineering" },
+    { "path": "/path/to/skills/skills/productivity" }
+  ]
+}
+```
+
+Or link each skill into `~/.gemini/config/skills/`:
+
+```sh
+mkdir -p ~/.gemini/config/skills
+for dir in skills/*/*/; do
+  ln -s "$PWD/${dir%/}" ~/.gemini/config/skills/
+done
+```
+
+### Claude Code
 
 Link each skill into the skills directory of each Claude Code profile. When `CLAUDE_CONFIG_DIR` is set, that directory is `$CLAUDE_CONFIG_DIR/skills`, not `~/.claude/skills`.
 
@@ -32,7 +56,7 @@ for dir in skills/*/*/; do
 done
 ```
 
-A linked skill is live. A change in this checkout changes agent behaviour immediately, so review it as you review code.
+A linked or registered skill is live. A change in this checkout changes agent behaviour immediately, so review it as you review code.
 
 `draw` also needs the Rex app, Google Chrome, Node, and pnpm:
 

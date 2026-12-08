@@ -27,7 +27,7 @@ Keep the session open. Hand off its ID, the Rex session and pane, the reviewed s
 2. Test value, as described below.
 3. Local, behaviour-preserving simplifications only: duplicate logic, needless wrappers, speculative abstractions, dead paths, broad fallbacks, and comments that narrate obvious code or hold incident history.
 4. Security and performance regressions at changed trust, data, and hot-path boundaries.
-5. Each new or changed dependency, lockfile entry, install script, CI workflow, and agent instruction file (`AGENTS.md`, `CLAUDE.md`, skills). Confirm that the spec needs it. Flag secrets and credentials.
+5. Each new or changed dependency, lockfile entry, install script, CI workflow, and agent instruction file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, skills). Confirm that the spec needs it. Flag secrets and credentials.
 
 Before you report a finding, check callers, guards, and tests for evidence for or against it. Drop claims that those paths rule out. Compare with the base revision to separate new regressions from existing defects. If the base is unavailable, say so.
 

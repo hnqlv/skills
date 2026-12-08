@@ -8,7 +8,7 @@ allowed-tools: "Bash(draw *) Bash(${CLAUDE_SKILL_DIR}/draw *)"
 
 Show a picture instead of more prose. Write a Mermaid or SVG file, and `draw` shows it in a canvas pane to the right of yours, in the terminal's font and colors.
 
-If `REX_BLOCK` is not set, say that this is not a Rex terminal and give the file path. `draw` controls Rex panes, so run it outside the command sandbox. If it is not on `PATH`, run `${CLAUDE_SKILL_DIR}/draw`.
+If `REX_BLOCK` is not set, say that this is not a Rex terminal and give the file path. `draw` controls Rex panes, so run it outside the command sandbox. If it is not on `PATH`, run [draw](./draw) from this skill's directory.
 
 ## Steps
 
@@ -37,7 +37,7 @@ Leave the pane open. Run `draw --close` only when the user asks. The user can pr
 
 ## Row drawings
 
-Read `${CLAUDE_SKILL_DIR}/example.svg` before your first row drawing. Copy its look, not its content. A row drawing must look like terminal text: flat, quiet, and on a grid. It must not look like a slide.
+Read [example.svg](./example.svg) before your first row drawing. Copy its look, not its content. A row drawing must look like terminal text: flat, quiet, and on a grid. It must not look like a slide.
 
 Layout:
 
