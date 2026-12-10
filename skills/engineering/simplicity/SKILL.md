@@ -1,6 +1,6 @@
 ---
 name: simplicity
-description: Simplifies code for readability without changing behaviour. It flattens conditionals, removes dead paths and needless wrappers, and keeps useful duplication. Use when the user asks to simplify or clean up code, and after build-from-spec finishes a slice. Prefer it over the bundled simplify unless the user types /simplify.
+description: Simplifies code for readability without changing behaviour. It flattens conditionals, removes dead paths and needless wrappers, and keeps useful duplication. Use when the user asks to simplify or clean up code, and at the end of build-from-spec. Prefer it over the bundled simplify unless the user types /simplify.
 effort: high
 ---
 

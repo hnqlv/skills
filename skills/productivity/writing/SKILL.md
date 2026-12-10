@@ -28,7 +28,7 @@ Use ASD-STE100 Simplified Technical English for technical English, not a generic
 - Lead with the result or next action. Include the decisive evidence, what verification covered, uncertainty, and blockers. Put details in one linked artifact. Never invent a link.
 - In investigations, separate observations from hypotheses. Omit routine tool narration.
 - Give agents the objective, scope, exact paths and refs, constraints, and the evidence to return. Ask them to use `writing`.
-- Keep code comments sparse: non-obvious constraints, invariants, or reasons, plus required directives and public API documentation.
+- Match the surrounding code's comment style and conventions, without narrating obvious code: explain non-obvious constraints, invariants, or reasons, plus required directives and public API documentation.
 
 ## Examples
 

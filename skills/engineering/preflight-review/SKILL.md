@@ -14,7 +14,7 @@ Review the selected diff against the spec, the plan task when there is one, its 
 ## Review in Hunk
 
 1. Find the session with `hunk session list --json` and `get`. Use the exact ID when several sessions match.
-2. Confirm the full scope: unstaged, staged, or pinned refs. Include both staged and unstaged changes when the slice spans both. Reuse this task's session, never another task's. If none exists, start `hunk diff --watch`, `hunk diff --staged --watch`, or the commit or range review in a dedicated Rex pane.
+2. Confirm the full scope: unstaged, staged, or pinned refs. Include both staged and unstaged changes when the slice spans both. Reuse this task's session, never another task's. If none exists and `REX_SESSION` is set, start `hunk diff --watch`, `hunk diff --staged --watch`, or the commit or range review in a dedicated Rex pane. Otherwise report the Hunk review as pending.
 3. Run `hunk session review <id> --json`. Add `--include-patch` only when needed. Read existing notes with `hunk session comment list <id> --type all`.
 4. Add findings with `comment add` or `comment apply`, anchored to the correct file and diff side. Keep user notes. Never invent findings.
 5. After fixes, reload, recheck the affected findings, and read user comments. Agent review is not user approval.
@@ -23,7 +23,7 @@ Keep the session open. Hand off its ID, the Rex session and pane, the reviewed s
 
 ## What to check
 
-1. The changed behaviour and error paths match the agreed slice.
+1. The changed behaviour and error paths match the agreed slice or slices.
 2. Test value, as described below.
 3. Local, behaviour-preserving simplifications only: duplicate logic, needless wrappers, speculative abstractions, dead paths, broad fallbacks, and comments that narrate obvious code or hold incident history.
 4. Security and performance regressions at changed trust, data, and hot-path boundaries.
@@ -41,7 +41,7 @@ Each new or changed test must protect a named behaviour or contract, catch a cre
 - Before you recommend deleting a test, find stronger remaining coverage or show that its contract no longer applies. Slowness, static assertions, or sensitivity to refactoring alone do not justify deletion. Keep independent security, protocol, migration, and compatibility checks.
 - For a new or changed CI check, require evidence from its real command: a known violation fails, a clean control passes, and tool errors fail. For thresholds, a below-threshold finding passes.
 
-Stay within the slice. Do not start a suite-wide cleanup or treat test counts as a target.
+Stay within the reviewed change. Do not start a suite-wide cleanup or treat test counts as a target.
 
 ## Report
 

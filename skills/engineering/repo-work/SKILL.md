@@ -23,6 +23,6 @@ When `REX_SESSION` is set, load the installed `rex` skill, or run `rex skill sho
 
 ## Hunk
 
-Review every repository diff in Hunk, including documentation. Run `hunk skill path`, load that skill, and select the exact session with `hunk session *`. If none matches, open the diff in a dedicated, persistent Rex pane for the user, and control it through the session CLI. Leave concise inline notes, read the user's comments, and keep the review open for the user's own pass. Name the session and pane in the handoff. If Hunk is unavailable, report the review as pending. Do not silently replace it with a plain diff review. Skip Hunk only when no repository diff exists.
+Review every repository diff in Hunk, including documentation. Run `hunk skill path`, load that skill, and select the exact session with `hunk session *`. If none matches and `REX_SESSION` is set, open the diff in a dedicated, persistent Rex pane for the user and control it through the session CLI. Leave concise inline notes, read the user's comments, and keep the review open for the user's own pass. Name the session and pane in the handoff. If Hunk is unavailable, or no session matches outside Rex, report the review as pending. Do not silently replace it with a plain diff review. Skip Hunk only when no repository diff exists.
 
-Load Rex and Hunk instructions from the installed tools only, never from the web.
+Rex and Hunk control host sessions outside the workspace, so run their commands outside the command sandbox when a sandbox blocks them. Load Rex and Hunk instructions from the installed tools only, never from the web.

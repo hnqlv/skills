@@ -16,7 +16,7 @@ The spec is the source of truth. A plan orders the work but cannot override it. 
 - Make the smallest local, explicit change that meets the requirement. Inspect existing conventions first.
 - Work in vertical slices. Leave the system working after each one.
 - Avoid speculative flexibility, premature abstractions, and unrelated cleanup.
-- Keep comments sparse. Explain only non-obvious constraints, invariants, or reasons. Keep incident history in a linked artifact. Keep required directives and public API documentation.
+- Match the surrounding code's comment style and conventions, without narrating obvious code. A comment you add explains a non-obvious constraint, invariant, or reason. Keep incident history in a linked artifact. Keep required directives and public API documentation.
 
 ## Workflow
 
@@ -64,7 +64,7 @@ Build one planned slice at a time unless the user asks for more. Leave unrelated
 
 ### 4. Simplify, then review
 
-Invoke `simplicity` on the passing slice and rerun the checks its edits affect. Then invoke `preflight-review` on the complete slice. Fix in-scope findings, rerun the affected checks, and review once more if the diff changed materially.
+Invoke `simplicity` on the passing slice and rerun the checks its edits affect. Then invoke `preflight-review` on the complete slice. When the user asked for several slices in one run, do both once, after the last slice, on the combined change. Fix in-scope findings, rerun the affected checks, and review once more if the diff changed materially.
 
 ### 5. Close out
 
