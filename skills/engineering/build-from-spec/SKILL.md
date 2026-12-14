@@ -64,7 +64,7 @@ Build one planned slice at a time unless the user asks for more. Leave unrelated
 
 ### 4. Simplify, then review
 
-Invoke `simplicity` on the passing slice and rerun the checks its edits affect. Then invoke `preflight-review` on the complete slice. When the user asked for several slices in one run, do both once, after the last slice, on the combined change. Fix in-scope findings, rerun the affected checks, and review once more if the diff changed materially.
+Invoke `simplicity` on the passing slice and rerun the checks its edits affect. Then ensure a live Hunk session is open for the complete slice (launching one in a dedicated Rex pane if needed) and spawn an independent read-only reviewer subagent to run `preflight-review` on that Hunk session, leave inline Hunk comments, and return its findings. Do not self-review and do not pause to ask the user to inspect Hunk. When the user asked for several slices in one run, do simplification and the independent review once, after the last slice, on the combined change. Fix in-scope findings, rerun the affected checks, reload the Hunk session, and run one follow-up independent review pass if the diff changed materially.
 
 ### 5. Close out
 

@@ -11,13 +11,17 @@ Load `writing` before your first update and `repo-work` before repository work.
 
 Review the selected diff against the spec, the plan task when there is one, its acceptance criteria, the tests, and local conventions. Use the spec path from the caller or repository, then the repository's convention, then `SPEC.md`. Review only. Do not change code unless the user asks.
 
+## Independence
+
+If you authored the changes being reviewed, do not self-review. Ensure a live Hunk session exists for the full diff scope, then spawn an independent read-only reviewer subagent with fresh context to run `preflight-review` on that Hunk session, leave inline comments, and return its findings to you. Never stop and ask the user to inspect Hunk in place of spawning the independent reviewer. Only fall back to reviewing yourself if subagent delegation is unavailable, and state that limit explicitly.
+
 ## Review in Hunk
 
 1. Find the session with `hunk session list --json` and `get`. Use the exact ID when several sessions match.
-2. Confirm the full scope: unstaged, staged, or pinned refs. Include both staged and unstaged changes when the slice spans both. Reuse this task's session, never another task's. If none exists and `REX_SESSION` is set, start `hunk diff --watch`, `hunk diff --staged --watch`, or the commit or range review in a dedicated Rex pane. Otherwise report the Hunk review as pending.
+2. Confirm the full scope: unstaged, staged, or pinned refs. Include both staged and unstaged changes when the slice spans both. Reuse this task's session, never another task's. If none exists and Rex is active (`REX_BLOCK`, `REX_SESSION`, or `rex ls --json`), launch `hunk diff --watch`, `hunk diff --staged --watch`, or the commit or range review in a dedicated Rex pane without asking the user, and wait for it to register. Otherwise report the Hunk review as pending.
 3. Run `hunk session review <id> --json`. Add `--include-patch` only when needed. Read existing notes with `hunk session comment list <id> --type all`.
-4. Add findings with `comment add` or `comment apply`, anchored to the correct file and diff side. Keep user notes. Never invent findings.
-5. After fixes, reload, recheck the affected findings, and read user comments. Agent review is not user approval.
+4. Add findings with `comment add` or `comment apply`, anchored to the correct file and diff side. Keep existing user notes. Never invent findings.
+5. After fixes, reload the Hunk session, verify the fixed findings (using an independent reviewer again if the diff changed materially), and check for any user comments. Agent review is not authorization to push or merge.
 
 Keep the session open. Hand off its ID, the Rex session and pane, the reviewed scope, the findings, and the verification.
 
