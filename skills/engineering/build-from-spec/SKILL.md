@@ -68,9 +68,9 @@ Invoke `simplicity` on the passing slice and rerun the checks its edits affect. 
 
 ### 5. Close out
 
-Report what changed and which spec or task it satisfies, the verification and any material unrun checks, and open risks or the next task. Keep detailed evidence in one task artifact and link it.
+Once the independent review is clean and required checks pass, commit the scoped changes locally on the working branch using Conventional Commit types (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`), leaving unrelated files untouched. Do not ask the user to review the diff in Hunk before committing locally; stop before `git push`, PR creation, or merge unless authorized. Use `spike/<topic>` only for exploratory branches.
 
-Use Conventional Commit types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`. Use `spike/<topic>` only for exploratory branches.
+Report what changed and which spec or task it satisfies, the commit hash, the verification and any material unrun checks, and open risks or the next task. Keep detailed evidence in one task artifact and link it.
 
 ## Stop and ask when
 

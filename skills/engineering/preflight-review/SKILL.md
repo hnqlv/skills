@@ -21,9 +21,9 @@ If you authored the changes being reviewed, do not self-review. Ensure a live Hu
 2. Confirm the full scope: unstaged, staged, or pinned refs. Include both staged and unstaged changes when the slice spans both. Reuse this task's session, never another task's. If none exists and Rex is active (`REX_BLOCK`, `REX_SESSION`, or `rex ls --json`), launch `hunk diff --watch`, `hunk diff --staged --watch`, or the commit or range review in a dedicated Rex pane without asking the user, and wait for it to register. Otherwise report the Hunk review as pending.
 3. Run `hunk session review <id> --json`. Add `--include-patch` only when needed. Read existing notes with `hunk session comment list <id> --type all`.
 4. Add findings with `comment add` or `comment apply`, anchored to the correct file and diff side. Keep existing user notes. Never invent findings.
-5. After fixes, reload the Hunk session, verify the fixed findings (using an independent reviewer again if the diff changed materially), and check for any user comments. Agent review is not authorization to push or merge.
+5. After fixes, reload the Hunk session, verify the fixed findings (using an independent reviewer again if the diff changed materially), and check for any user comments. Once the independent review is clean, the author may commit the scoped changes locally without asking the user to inspect Hunk first. Agent review is not authorization to push, open a PR, or merge.
 
-Keep the session open. Hand off its ID, the Rex session and pane, the reviewed scope, the findings, and the verification.
+Keep the session open for optional reference rather than as a gate before local commits. Hand off its ID, the Rex session and pane, the reviewed scope, the findings, and the verification.
 
 ## What to check
 
